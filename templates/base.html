@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CyberShield Awareness Platform{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('index') }}" class="brand">
+        <svg class="brand-icon" aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="none">
+          <path d="M16 2L28 7V15C28 22.8 22.8 28.4 16 30.5C9.2 28.4 4 22.8 4 15V7L16 2Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M11.5 16L14.7 19.2L21 12.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <strong>CyberShield</strong>
+          <span class="brand-sub">Scam &amp; Phishing Awareness</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary" class="primary-nav">
+        <ul class="nav-list">
+          <li>
+            <a href="{{ url_for('index') }}" {% if request.endpoint in ('index', 'analyze') %}aria-current="page"{% endif %}>
+              Threat Analyzer
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('awareness') }}" {% if request.endpoint == 'awareness' %}aria-current="page"{% endif %}>
+              Scam Awareness
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>
+              About &amp; Scope
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="site-main">
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">
+        <strong>Educational &amp; Rule-Based Tool:</strong> Scores are illustrative warnings based on predefined patterns, not verified threat intelligence or APK malware scans.
+      </p>
+      <p class="footer-helpline">
+        Suspected cyber fraud or digital arrest coercion? Call <strong>1930</strong> (India National Cyber Crime Helpline) or report at <strong>cybercrime.gov.in</strong>.
+      </p>
+    </div>
+  </footer>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</body>
+</html>

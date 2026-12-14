@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <rect x="18" y="6" width="28" height="52" rx="5" fill="#FEF2F2" stroke="#991B1B" stroke-width="2.5"/>
+  <line x1="27" y1="12" x2="37" y2="12" stroke="#991B1B" stroke-width="2" stroke-linecap="round"/>
+  <path d="M32 21L42 39H22L32 21Z" fill="#FCA5A5" stroke="#991B1B" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 27.5V33" stroke="#991B1B" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="32" cy="36" r="1.2" fill="#991B1B"/>
+  <text x="32" y="50" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#991B1B">APK</text>
+</svg>

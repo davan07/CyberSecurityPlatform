@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}About & Scope | CyberShield Awareness Platform{% endblock %}
+
+{% block content %}
+<section class="hero-intro">
+  <h1 id="main-heading" tabindex="-1">About the Cyber Security Awareness Platform</h1>
+  <p class="lead">
+    A locally running Python Flask web application designed to help users recognize phishing messages, deceptive URLs, digital arrest coercion, and malicious APK lures before sharing sensitive data or money.
+  </p>
+</section>
+
+<section class="card" aria-labelledby="workflow-heading">
+  <h2 id="workflow-heading">5-Step Detection Workflow</h2>
+  <ol class="workflow-steps">
+    <li>
+      <strong>Step 1 — User Input:</strong> Paste a suspicious SMS, WhatsApp message, email, or website URL into the analyzer.
+    </li>
+    <li>
+      <strong>Step 2 — Flask Backend:</strong> The Python Flask server receives the input, extracts any embedded URLs, and dispatches the text and links to the detection modules.
+    </li>
+    <li>
+      <strong>Step 3 — Rule-Based Detection Engine:</strong> Modular regular-expression and heuristic rules evaluate phishing cues, URL deception patterns, digital arrest threats, and APK warnings.
+    </li>
+    <li>
+      <strong>Step 4 — Risk Calculation:</strong> Matched patterns combine into an illustrative 0–100 risk score and risk tier (Low, Medium, or High Risk).
+    </li>
+    <li>
+      <strong>Step 5 — Explainable Results:</strong> The dashboard displays exact matched warning indicators, evidence snippets, and actionable safety recommendations.
+    </li>
+  </ol>
+</section>
+
+<div class="result-columns">
+  <section class="card" aria-labelledby="can-do-heading">
+    <h2 id="can-do-heading">What This Project Can Do</h2>
+    <ul>
+      <li>Detect predefined scam patterns across SMS, WhatsApp, and email text.</li>
+      <li>Analyze suspicious URLs for raw IPs, shorteners, impersonated brands, punycode, and high-risk TLDs.</li>
+      <li>Calculate transparent rule-based risk scores (0–100).</li>
+      <li>Explain each detected warning sign and show matched text evidence.</li>
+      <li>Educate users on Digital Arrest scams and malicious APK installation risks.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="cannot-do-heading">
+    <h2 id="cannot-do-heading">Scope &amp; Limitations</h2>
+    <ul>
+      <li>Cannot detect every newly invented or zero-day social engineering scam.</li>
+      <li>Cannot prove that a website is safe or malicious from its URL string alone.</li>
+      <li>Does not scan APK binary files for malware without a dedicated malware scanner.</li>
+      <li>Cannot guarantee that a message with a "Low Risk" score is completely safe.</li>
+    </ul>
+  </section>
+</div>
+
+<section class="card" aria-labelledby="stack-heading">
+  <h2 id="stack-heading">Technology Stack</h2>
+  <div class="table-scroll">
+    <table>
+      <caption>Local architecture and technologies used in this application</caption>
+      <thead>
+        <tr>
+          <th scope="col">Component</th>
+          <th scope="col">Technology</th>
+          <th scope="col">Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Frontend</td>
+          <td>HTML5, CSS3, JavaScript</td>
+          <td>Accessible semantic forms, responsive dashboard, and interactive sample loader.</td>
+        </tr>
+        <tr>
+          <td>Backend</td>
+          <td>Python Flask</td>
+          <td>Local web server, routing, input validation, and template rendering.</td>
+        </tr>
+        <tr>
+          <td>Detection Engine</td>
+          <td>Rule-Based Detection + Regex</td>
+          <td>Modular analyzers for Phishing, URLs, Digital Arrest, and APK Awareness.</td>
+        </tr>
+        <tr>
+          <td>Execution</td>
+          <td>Localhost (<code>127.0.0.1:5000</code>)</td>
+          <td>Runs entirely on your machine with no external paid APIs or database required.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

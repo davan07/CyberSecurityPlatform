@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Threat Analyzer | CyberShield Awareness Platform{% endblock %}
+
+{% block content %}
+<section class="hero-intro">
+  <h1 id="main-heading" tabindex="-1">Check Suspicious Messages, Links &amp; Scam Warnings</h1>
+  <p class="lead">
+    Paste an SMS, WhatsApp message, email, or website URL before sharing personal information, OTPs, passwords, or money. The rule-based engine checks for phishing lures, deceptive URLs, digital arrest threats, and risky APK prompts.
+  </p>
+</section>
+
+<section class="card analyzer-card" aria-labelledby="analyzer-form-heading">
+  <h2 id="analyzer-form-heading">Analyze Text or URL</h2>
+
+  <div
+    id="form-error-banner"
+    class="alert-banner alert-error{% if not form_error %} is-hidden{% endif %}"
+    role="alert"
+    tabindex="-1"
+  >
+    <span class="status-icon" aria-hidden="true">⚠</span>
+    <div>
+      <strong>Error:</strong>
+      <span id="form-error-text">{{ form_error or '' }}</span>
+    </div>
+  </div>
+
+  <form id="analyzer-form" action="{{ url_for('analyze') }}" method="POST" aria-labelledby="analyzer-form-heading" novalidate>
+    <fieldset class="scope-fieldset">
+      <legend>Detection Focus</legend>
+      <div class="radio-group">
+        <div class="radio-option">
+          <input type="radio" id="focus-all" name="focus_module" value="all" {% if focus_module == 'all' %}checked{% endif %}>
+          <label for="focus-all">All Modules</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="focus-phishing" name="focus_module" value="phishing" {% if focus_module == 'phishing' %}checked{% endif %}>
+          <label for="focus-phishing">Phishing Message</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="focus-url" name="focus_module" value="url_checker" {% if focus_module == 'url_checker' %}checked{% endif %}>
+          <label for="focus-url">Suspicious URL</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="focus-arrest" name="focus_module" value="digital_arrest" {% if focus_module == 'digital_arrest' %}checked{% endif %}>
+          <label for="focus-arrest">Digital Arrest</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="focus-apk" name="focus_module" value="apk_awareness" {% if focus_module == 'apk_awareness' %}checked{% endif %}>
+          <label for="focus-apk">Malicious APK</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="field-group">
+      <label for="message_text">Suspicious SMS, WhatsApp, or Email Message</label>
+      <span id="message-hint" class="field-hint">
+        Paste the full text you received. Leave blank if you are only testing a website URL below.
+      </span>
+      <textarea
+        id="message_text"
+        name="message_text"
+        rows="5"
+        aria-describedby="message-hint"
+        aria-invalid="{{ 'true' if form_error else 'false' }}"
+        placeholder="Example: Your bank account will be blocked today. Verify your KYC immediately using this link."
+      >{{ submitted_text }}</textarea>
+    </div>
+
+    <div class="field-group">
+      <label for="url_text">Suspicious Website Link (URL)</label>
+      <span id="url-hint" class="field-hint">
+        Optional if a URL is already inside your message. Links found in the message text are also extracted automatically.
+      </span>
+      <input
+        type="text"
+        id="url_text"
+        name="url_text"
+        inputmode="url"
+        autocorrect="off"
+        autocapitalize="none"
+        spellcheck="false"
+        enterkeyhint="done"
+        aria-describedby="url-hint"
+        aria-invalid="{{ 'true' if form_error else 'false' }}"
+        placeholder="Example: http://sbi-kyc-update-now.xyz/verify"
+        value="{{ submitted_url }}"
+      >
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" id="submit-btn" class="btn btn-primary">Analyze Risk</button>
+      <button type="button" id="clear-btn" class="btn btn-secondary">Clear Form</button>
+    </div>
+  </form>
+</section>
+
+<section class="samples-section" aria-labelledby="samples-heading">
+  <h2 id="samples-heading">Try Example Scenarios</h2>
+  <p class="section-subtitle">Select an example below to load realistic test data into the analyzer without leaving the page.</p>
+  <div class="sample-buttons">
+    {% for sample in samples %}
+      <button
+        type="button"
+        class="btn btn-chip sample-trigger"
+        data-message="{{ sample.message }}"
+        data-url="{{ sample.url }}"
+        data-focus="{{ sample.focus }}"
+        data-label="{{ sample.label }}"
+      >
+        {{ sample.label }}
+      </button>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="modules-section" aria-labelledby="modules-heading">
+  <h2 id="modules-heading">Protection &amp; Awareness Modules</h2>
+  <div class="card-grid four-up">
+    <article class="card module-card">
+      <img src="{{ url_for('static', filename='images/phishing.svg') }}" alt="" width="56" height="56" loading="lazy">
+      <h3>1. Phishing Message Detector</h3>
+      <p>Flags urgent deadlines, fake bank/KYC verification warnings, OTP requests, and prize or refund lures in messages.</p>
+      <a href="{{ url_for('awareness') }}#phishing" class="text-link">Learn phishing signs</a>
+    </article>
+
+    <article class="card module-card">
+      <img src="{{ url_for('static', filename='images/url-shield.svg') }}" alt="" width="56" height="56" loading="lazy">
+      <h3>2. Suspicious URL Detector</h3>
+      <p>Inspects raw IP addresses, shortened links, brand lookalikes, high-risk TLDs, punycode, and unusual path structures.</p>
+      <a href="{{ url_for('awareness') }}#urls" class="text-link">Learn URL checks</a>
+    </article>
+
+    <article class="card module-card">
+      <img src="{{ url_for('static', filename='images/digital-arrest.svg') }}" alt="" width="56" height="56" loading="lazy">
+      <h3>3. Digital Arrest Awareness</h3>
+      <p>Detects fake Police, CBI, ED, or TRAI threats, forced video-call isolation tactics, and clearance-transfer extortion.</p>
+      <a href="{{ url_for('awareness') }}#digital-arrest" class="text-link">Learn arrest scam defense</a>
+    </article>
+
+    <article class="card module-card">
+      <img src="{{ url_for('static', filename='images/apk-warning.svg') }}" alt="" width="56" height="56" loading="lazy">
+      <h3>4. Malicious APK Awareness</h3>
+      <p>Warns against unknown APK downloads, sideloading prompts, remote-access apps, and dangerous SMS/Accessibility permissions.</p>
+      <a href="{{ url_for('awareness') }}#apk" class="text-link">Learn safe app habits</a>
+    </article>
+  </div>
+</section>
+{% endblock %}

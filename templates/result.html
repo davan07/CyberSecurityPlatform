@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Result ({{ report.overall_risk_level }}) | CyberShield{% endblock %}
+
+{% block content %}
+<div class="page-top-actions">
+  <a href="{{ url_for('index') }}" class="text-link">&larr; Back to Threat Analyzer</a>
+</div>
+
+<h1 id="main-heading" tabindex="-1">Threat Analysis Report</h1>
+
+<section class="card result-summary risk-{{ report.risk_slug }}" aria-labelledby="risk-summary-heading">
+  <div class="result-summary-header">
+    <div>
+      <h2 id="risk-summary-heading">Overall Assessment</h2>
+      <p class="risk-badge risk-badge-{{ report.risk_slug }}">
+        <span aria-hidden="true">
+          {% if report.risk_slug == 'high' %}🛑{% elif report.risk_slug == 'medium' %}⚠{% else %}✓{% endif %}
+        </span>
+        <span>{{ report.overall_risk_level }}</span>
+      </p>
+    </div>
+
+    <div class="score-box">
+      <span class="score-value">{{ report.overall_score }}<span class="score-max">/100</span></span>
+      <label for="overall-risk-meter" class="score-caption">Rule-Based Risk Score</label>
+      <progress id="overall-risk-meter" class="risk-meter risk-meter-{{ report.risk_slug }}" value="{{ report.overall_score }}" max="100">
+        {{ report.overall_score }}%
+      </progress>
+    </div>
+  </div>
+
+  <p class="disclaimer-box">
+    <strong>Note:</strong> {{ report.disclaimer }}
+  </p>
+</section>
+
+<div class="result-columns">
+  <section class="card" aria-labelledby="indicators-heading">
+    <h2 id="indicators-heading">Detected Indicators</h2>
+    {% if report.indicators %}
+      <ul class="indicator-list">
+        {% for item in report.indicators %}
+          <li class="indicator-item">
+            <div class="indicator-meta">
+              <span class="tag">{{ item.module_title }}</span>
+              <span class="tag tag-subtle">{{ item.category }} (+{{ item.weight }})</span>
+            </div>
+            <p class="indicator-title">{{ item.indicator }}</p>
+            <p class="indicator-evidence">Matched pattern: <code>{{ item.evidence }}</code></p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty-state">
+        No predefined scam keywords or suspicious URL patterns were detected in your submission. Remember that a low score does not guarantee a message or website is safe.
+      </p>
+    {% endif %}
+  </section>
+
+  <section class="card" aria-labelledby="recommendations-heading">
+    <h2 id="recommendations-heading">Recommended Actions</h2>
+    <ul class="recommendation-list">
+      {% for rec in report.recommendations %}
+        <li>{{ rec }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+<section class="card" aria-labelledby="submitted-input-heading">
+  <h2 id="submitted-input-heading">Submitted Input &amp; Extracted URLs</h2>
+  {% if report.submitted_text %}
+    <div class="submitted-block">
+      <h3>Message Text</h3>
+      <blockquote class="submitted-quote">{{ report.submitted_text }}</blockquote>
+    </div>
+  {% endif %}
+
+  {% if report.url_breakdowns %}
+    <div class="table-scroll">
+      <table>
+        <caption>URLs inspected from the URL field and message body</caption>
+        <thead>
+          <tr>
+            <th scope="col">Submitted / Extracted URL</th>
+            <th scope="col">Parsed Hostname</th>
+            <th scope="col">Risk Level</th>
+            <th scope="col">Score</th>
+            <th scope="col">Findings</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in report.url_breakdowns %}
+            <tr>
+              <td class="break-word"><code>{{ item.url }}</code></td>
+              <td class="break-word">{{ item.hostname }}</td>
+              <td>{{ item.risk_level }}</td>
+              <td>{{ item.score }}/100</td>
+              <td>
+                {% if item.indicators %}
+                  <ul class="compact-list">
+                    {% for ind in item.indicators %}
+                      <li>{{ ind }}</li>
+                    {% endfor %}
+                  </ul>
+                {% else %}
+                  No suspicious URL patterns matched.
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No URLs were submitted or detected inside the message.</p>
+  {% endif %}
+</section>
+
+<section class="modules-breakdown" aria-labelledby="breakdown-heading">
+  <h2 id="breakdown-heading">Module-by-Module Breakdown</h2>
+  <div class="card-grid two-up">
+    {% for module in report.modules %}
+      <article class="card module-result-card">
+        <div class="module-result-header">
+          <h3>{{ module.title }}</h3>
+          <span class="mini-badge risk-{{ 'high' if module.score >= 60 else ('medium' if module.score >= 30 else 'low') }}">
+            {{ module.risk_level }} ({{ module.score }}/100)
+          </span>
+        </div>
+        <p>{{ module.summary }}</p>
+        {% if module.safety_notes %}
+          <h4>Key Safety Reminders</h4>
+          <ul class="compact-list">
+            {% for note in module.safety_notes %}
+              <li>{{ note }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="result-footer-actions">
+  <a href="{{ url_for('index') }}" class="btn btn-primary">Analyze Another Message or URL</a>
+  <a href="{{ url_for('awareness') }}" class="btn btn-secondary">Explore Scam Awareness Guides</a>
+</div>
+{% endblock %}

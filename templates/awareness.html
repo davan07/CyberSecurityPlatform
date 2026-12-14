@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Scam Awareness Guides | CyberShield Awareness Platform{% endblock %}
+
+{% block content %}
+<section class="hero-intro">
+  <h1 id="main-heading" tabindex="-1">Cyber Scam &amp; Threat Awareness Guides</h1>
+  <p class="lead">
+    Learn how phishing messages, deceptive links, digital arrest scams, and malicious Android APKs trick users—and what concrete steps protect your identity and money.
+  </p>
+</section>
+
+<nav aria-label="Awareness Topics" class="topic-jump-nav">
+  <ul class="jump-links">
+    <li><a href="#phishing">Phishing Messages</a></li>
+    <li><a href="#urls">Suspicious URLs</a></li>
+    <li><a href="#digital-arrest">Digital Arrest Scams</a></li>
+    <li><a href="#apk">Malicious Applications &amp; APKs</a></li>
+  </ul>
+</nav>
+
+<article id="phishing" class="card guide-section">
+  <div class="guide-header">
+    <img src="{{ url_for('static', filename='images/phishing.svg') }}" alt="" width="56" height="56" loading="lazy">
+    <div>
+      <h2>1. Phishing Message Awareness (SMS, WhatsApp &amp; Email)</h2>
+      <p>Attackers impersonate banks, courier services, electricity boards, or payment apps to trigger panic and steal OTPs or credentials.</p>
+    </div>
+  </div>
+  <div class="two-col-lists">
+    <div>
+      <h3>Common Warning Signs</h3>
+      <ul>
+        <li>Artificial urgency ("account blocked today", "verify within 2 hours").</li>
+        <li>Requests to update KYC, PAN, or Aadhaar via a clickable link.</li>
+        <li>Unexpected lottery, cashback, or refund claims asking for a UPI PIN.</li>
+        <li>Sender uses a personal mobile number instead of an official sender ID.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Safe Response</h3>
+      <ul>
+        <li>Never share OTPs, ATM PINs, CVVs, or net-banking passwords.</li>
+        <li>Open your bank's official app independently instead of tapping message links.</li>
+        <li>Remember: receiving money via UPI never requires entering your UPI PIN.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article id="urls" class="card guide-section">
+  <div class="guide-header">
+    <img src="{{ url_for('static', filename='images/url-shield.svg') }}" alt="" width="56" height="56" loading="lazy">
+    <div>
+      <h2>2. How to Inspect Suspicious Website URLs</h2>
+      <p>Deceptive links often mimic well-known brands by altering spelling, adding hyphens, or burying the real domain inside subdomains.</p>
+    </div>
+  </div>
+  <div class="two-col-lists">
+    <div>
+      <h3>Deceptive URL Patterns</h3>
+      <ul>
+        <li>Lookalike names like <code>sbi-kyc-update.xyz</code> or <code>paytm.verify-login.top</code>.</li>
+        <li>Raw IP addresses (e.g., <code>http://192.168.1.50/login</code>) instead of domain names.</li>
+        <li>Shortened links (<code>bit.ly</code>, <code>tinyurl.com</code>) hiding the destination.</li>
+        <li>Trick <code>@</code> URLs like <code>https://bank.com@evil.site</code> where the real host follows <code>@</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>How to Verify Safely</h3>
+      <ul>
+        <li>Read the domain immediately before the first single <code>/</code> from right to left.</li>
+        <li>Check for HTTPS—while remembering scammers can also get HTTPS certificates on fake domains.</li>
+        <li>Bookmark official banking and government websites rather than clicking links from messages.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article id="digital-arrest" class="card guide-section">
+  <div class="guide-header">
+    <img src="{{ url_for('static', filename='images/digital-arrest.svg') }}" alt="" width="56" height="56" loading="lazy">
+    <div>
+      <h2>3. Digital Arrest Scam Awareness</h2>
+      <p>Fraudsters pose as Police, CBI, Cyber Crime, ED, Customs, or TRAI officers on voice/video calls, claiming your Aadhaar, SIM, or a courier parcel is linked to crime.</p>
+    </div>
+  </div>
+  <div class="two-col-lists">
+    <div>
+      <h3>Coercion &amp; Impersonation Tactics</h3>
+      <ul>
+        <li>Fake video-call "police stations" or forged FIRs and arrest warrants.</li>
+        <li>Threats of immediate "digital arrest" or SIM disconnection unless you cooperate.</li>
+        <li>Orders to stay on camera for hours and tell nobody (isolation tactic).</li>
+        <li>Demands to transfer money to an "RBI verification" or "safe custody" account.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Immediate Safety Instructions</h3>
+      <ul>
+        <li><strong>Know the law:</strong> "Digital arrest" does not exist. Real agencies never interrogate or accept bail over WhatsApp/Skype.</li>
+        <li>Hang up immediately and talk to a trusted family member or friend.</li>
+        <li>Never transfer money to "prove innocence" or clear your bank account.</li>
+        <li>Report the caller to <strong>1930</strong> or <strong>cybercrime.gov.in</strong>.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article id="apk" class="card guide-section">
+  <div class="guide-header">
+    <img src="{{ url_for('static', filename='images/apk-warning.svg') }}" alt="" width="56" height="56" loading="lazy">
+    <div>
+      <h2>4. Malicious Applications &amp; Unknown APK Risks</h2>
+      <p>Scammers send Android Package (<code>.apk</code>) files disguised as RTO e-challans, wedding invitations, PM Kisan updates, or bank support tools to steal SMS OTPs and banking credentials.</p>
+    </div>
+  </div>
+  <div class="two-col-lists">
+    <div>
+      <h3>High-Risk Red Flags</h3>
+      <ul>
+        <li>Any <code>.apk</code> file sent over WhatsApp, Telegram, or SMS links.</li>
+        <li>Prompts to enable <em>"Install unknown apps"</em> or disable Play Protect.</li>
+        <li>Requests from support callers to install AnyDesk, TeamViewer, or QuickSupport.</li>
+        <li>Apps demanding <strong>SMS</strong>, <strong>Contacts</strong>, <strong>Call Log</strong>, or <strong>Accessibility</strong> permissions unnecessarily.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Safe Installation Checklist</h3>
+      <ul>
+        <li>Install apps only from official stores (Google Play Store / Apple App Store).</li>
+        <li>Verify the developer/publisher name before installing financial or government apps.</li>
+        <li>If you accidentally installed an unknown APK, disconnect from the internet, uninstall it immediately, and contact your bank.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<section class="card faq-section" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">Quick Safety Questions</h2>
+  <details name="awareness-faq">
+    <summary>If a message has HTTPS or a low risk score here, is it definitely safe?</summary>
+    <p>No. Scammers frequently use HTTPS certificates and newly invented phrasing that rule-based keyword checks cannot catch. Always verify sensitive requests through official channels.</p>
+  </details>
+  <details name="awareness-faq">
+    <summary>Can this platform scan an actual .apk file for viruses?</summary>
+    <p>No. This platform performs rule-based text and URL warning checks to educate users about APK download risks. It does not perform static or dynamic binary malware scanning.</p>
+  </details>
+  <details name="awareness-faq">
+    <summary>What should I do if I already clicked a link or shared an OTP?</summary>
+    <p>Immediately call your bank's official fraud helpline to freeze your card/account, change your passwords from a clean device, and report the incident at 1930 or cybercrime.gov.in.</p>
+  </details>
+</section>
+{% endblock %}
